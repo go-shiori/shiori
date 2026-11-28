@@ -322,6 +322,7 @@ onUnmounted(() => {
               <div class="flex justify-between items-start">
                 <div class="flex items-start gap-2 flex-1 min-w-0">
                   <h3
+                    dir="auto"
                     class="text-blue-600 dark:text-blue-400 font-medium truncate"
                   >
                     {{ bookmark.title || bookmark.url }}
@@ -345,7 +346,7 @@ onUnmounted(() => {
                     />
                   </div>
                 </div>
-                <div class="flex space-x-2 ml-4 flex-shrink-0">
+                <div class="flex space-x-2 ms-4 flex-shrink-0">
                   <a
                     v-if="bookmark.url"
                     :href="bookmark.url"
@@ -379,12 +380,14 @@ onUnmounted(() => {
                 </div>
               </div>
               <div
-                class="text-gray-500 dark:text-gray-400 text-sm mt-1 truncate"
+                dir="ltr"
+                class="text-gray-500 dark:text-gray-400 text-sm mt-1 truncate rtl:text-right"
               >
                 {{ bookmark.url }}
               </div>
               <div
                 v-if="bookmark.excerpt && !shouldHideExcerpt"
+                dir="auto"
                 class="text-gray-600 dark:text-gray-400 text-sm mt-2 line-clamp-2"
               >
                 {{ bookmark.excerpt }}

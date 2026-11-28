@@ -162,7 +162,7 @@ onUnmounted(() => {
     <template v-if="!isMobile">
       <!-- Desktop Sidebar -->
       <aside
-        class="w-64 h-screen bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 flex flex-col py-6 sticky top-0"
+        class="w-64 h-screen bg-white dark:bg-gray-800 border-e border-gray-200 dark:border-gray-700 flex flex-col py-6 sticky top-0"
       >
         <!-- Logo -->
         <div class="mb-8 px-6">
@@ -198,7 +198,7 @@ onUnmounted(() => {
               </RouterLink>
 
               <!-- Subsections - Always visible on desktop -->
-              <div class="ml-6 space-y-1">
+              <div class="ms-6 space-y-1">
                 <RouterLink
                   v-for="subsection in section.subsections"
                   :key="subsection.nameKey"
@@ -262,7 +262,7 @@ onUnmounted(() => {
             </RouterLink>
 
             <!-- Admin Subsections - Always visible on desktop -->
-            <div class="ml-6 space-y-1">
+            <div class="ms-6 space-y-1">
               <RouterLink
                 v-for="subsection in adminSection.subsections"
                 :key="subsection.nameKey"
@@ -305,7 +305,7 @@ onUnmounted(() => {
             <!-- Dropdown Menu -->
             <div
               v-if="isMenuOpen"
-              class="absolute left-3 bottom-12 w-48 bg-white dark:bg-gray-800 rounded-md shadow-lg py-1 z-50 border border-gray-200 dark:border-gray-700"
+              class="absolute start-3 bottom-12 w-48 bg-white dark:bg-gray-800 rounded-md shadow-lg py-1 z-50 border border-gray-200 dark:border-gray-700"
             >
               <div
                 class="px-4 py-2 text-sm text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-gray-700"
@@ -322,7 +322,7 @@ onUnmounted(() => {
               </RouterLink>
               <button
                 @click="handleLogout"
-                class="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
+                class="block w-full text-start px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
               >
                 {{ t('auth.logout') }}
               </button>

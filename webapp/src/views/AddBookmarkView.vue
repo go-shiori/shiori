@@ -142,7 +142,7 @@ onMounted(async () => {
             <label for="url" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
               {{ t('bookmarks.url_label') }}
             </label>
-            <TextInput id="url" v-model="url" type="url" :placeholder="t('bookmarks.url_placeholder')" name="url"
+            <TextInput id="url" v-model="url" type="url" dir="ltr" :placeholder="t('bookmarks.url_placeholder')" name="url"
               autocomplete="url" :disabled="isLoading" required />
           </div>
 
@@ -176,14 +176,14 @@ onMounted(async () => {
           <!-- Checkboxes -->
           <div class="space-y-3">
             <label class="flex items-center cursor-pointer">
-              <Checkbox v-model="createArchive" :disabled="isLoading" class="mr-2" />
+              <Checkbox v-model="createArchive" :disabled="isLoading" class="me-2" />
               <span class="text-sm text-gray-700 dark:text-gray-300">
                 {{ t('bookmarks.create_archive') }}
               </span>
             </label>
 
             <label class="flex items-center cursor-pointer">
-              <Checkbox v-model="createEbook" :disabled="isLoading" class="mr-2" />
+              <Checkbox v-model="createEbook" :disabled="isLoading" class="me-2" />
               <span class="text-sm text-gray-700 dark:text-gray-300">
                 {{ t('bookmarks.generate_ebook') }}
               </span>
@@ -214,7 +214,7 @@ onMounted(async () => {
           formError ? 'justify-between' : 'justify-end',
         ]">
           <!-- Error Message (left side) -->
-          <div v-if="formError" class="flex-1 mr-4">
+          <div v-if="formError" class="flex-1 me-4">
             <div class="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-md p-2">
               <p class="text-sm text-red-800 dark:text-red-200">
                 {{ formError }}

@@ -271,7 +271,7 @@ const clearSearch = async () => {
               name="tagName"
               :disabled="isSubmitting"
             />
-            <div class="flex ml-2 space-x-1">
+            <div class="flex ms-2 space-x-1">
               <Button
                 variant="icon"
                 size="xs"
@@ -296,11 +296,14 @@ const clearSearch = async () => {
 
           <!-- View Mode -->
           <div v-else class="flex items-center">
-            <div class="mr-3 text-blue-400">
+            <div class="me-3 text-blue-400">
               <TagIcon class="h-6 w-6" />
             </div>
             <div class="flex-1">
-              <h3 class="font-medium text-lg text-gray-900 dark:text-gray-100">
+              <h3
+                dir="auto"
+                class="font-medium text-lg text-gray-900 dark:text-gray-100"
+              >
                 {{ tag.name }}
               </h3>
               <p class="text-sm text-gray-500 dark:text-gray-400">

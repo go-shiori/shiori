@@ -114,7 +114,7 @@ const redirectAfterLogin = () => {
           <div class="mb-6">
             <div class="flex items-center mb-4">
               <div
-                class="w-40 text-right mr-4 text-gray-700 dark:text-gray-300 whitespace-nowrap"
+                class="w-40 text-end me-4 text-gray-700 dark:text-gray-300 whitespace-nowrap"
               >
                 {{ t('auth.username') }}:
               </div>
@@ -133,7 +133,7 @@ const redirectAfterLogin = () => {
 
             <div class="flex items-center">
               <div
-                class="w-40 text-right mr-4 text-gray-700 dark:text-gray-300 whitespace-nowrap"
+                class="w-40 text-end me-4 text-gray-700 dark:text-gray-300 whitespace-nowrap"
               >
                 {{ t('auth.password') }}:
               </div>
@@ -155,7 +155,7 @@ const redirectAfterLogin = () => {
             <Checkbox id="remember-me" v-model="rememberMe" />
             <label
               for="remember-me"
-              class="ml-2 block text-sm text-gray-700 dark:text-gray-300"
+              class="ms-2 block text-sm text-gray-700 dark:text-gray-300"
             >
               {{ t('auth.remember_me') }}
             </label>
