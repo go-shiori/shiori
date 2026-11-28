@@ -94,7 +94,7 @@ const handleEditClick = () => {
     <div class="p-4 flex flex-col flex-grow">
       <!-- Title -->
       <div class="flex items-start justify-between gap-2 mb-2">
-        <h3 class="text-blue-600 dark:text-blue-400 font-medium text-sm line-clamp-2 flex-1">
+        <h3 dir="auto" class="text-blue-600 dark:text-blue-400 font-medium text-sm line-clamp-2 flex-1">
           {{ props.bookmark.title || props.bookmark.url }}
         </h3>
         <!-- Feature icons -->
@@ -109,12 +109,12 @@ const handleEditClick = () => {
       </div>
 
       <!-- URL -->
-      <div class="text-gray-500 dark:text-gray-400 text-xs truncate mb-2">
+      <div dir="ltr" class="text-gray-500 dark:text-gray-400 text-xs truncate mb-2 rtl:text-right">
         {{ props.bookmark.url }}
       </div>
 
       <!-- Excerpt -->
-      <div v-if="props.bookmark.excerpt && !shouldHideExcerpt"
+      <div v-if="props.bookmark.excerpt && !shouldHideExcerpt" dir="auto"
         class="text-gray-600 dark:text-gray-400 text-xs line-clamp-2 flex-grow">
         {{ props.bookmark.excerpt }}
       </div>

@@ -105,7 +105,7 @@ onMounted(async () => {
               ]"
             >
               <svg
-                class="w-5 h-5 mr-2"
+                class="w-5 h-5 me-2"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -132,7 +132,7 @@ onMounted(async () => {
               ]"
             >
               <svg
-                class="w-5 h-5 mr-2"
+                class="w-5 h-5 me-2"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -159,7 +159,7 @@ onMounted(async () => {
               class="flex items-center text-sm text-blue-600 dark:text-blue-400"
             >
               <svg
-                class="animate-spin -ml-1 mr-2 h-4 w-4"
+                class="animate-spin -ms-1 me-2 h-4 w-4"
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
@@ -188,7 +188,7 @@ onMounted(async () => {
             >
               <div class="flex items-center">
                 <svg
-                  class="w-5 h-5 mr-2"
+                  class="w-5 h-5 me-2"
                   fill="currentColor"
                   viewBox="0 0 20 20"
                 >
@@ -280,7 +280,7 @@ onMounted(async () => {
               class="flex items-center text-sm text-blue-600 dark:text-blue-400"
             >
               <svg
-                class="animate-spin -ml-1 mr-2 h-4 w-4"
+                class="animate-spin -ms-1 me-2 h-4 w-4"
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
@@ -309,7 +309,7 @@ onMounted(async () => {
             >
               <div class="flex items-center">
                 <svg
-                  class="w-5 h-5 mr-2"
+                  class="w-5 h-5 me-2"
                   fill="currentColor"
                   viewBox="0 0 20 20"
                 >
@@ -363,14 +363,14 @@ onMounted(async () => {
                           </svg>
                         </div>
                       </div>
-                      <div class="ml-3">
+                      <div class="ms-3">
                         <p
                           class="text-sm font-medium text-gray-900 dark:text-white"
                         >
                           {{ account.username }}
                           <span
                             v-if="account.owner"
-                            class="ml-2 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200"
+                            class="ms-2 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200"
                           >
                             {{ t('admin.owner') }}
                           </span>
