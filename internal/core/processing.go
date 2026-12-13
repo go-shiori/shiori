@@ -84,7 +84,9 @@ func ProcessBookmark(deps model.Dependencies, req ProcessRequest) (book model.Bo
 
 		book.Author = article.Byline
 		book.Content = article.TextContent
-		book.HTML = article.Content
+		// Sanitize readability HTML before storage: it is later rendered via
+		// template.HTML, and readability leaves on* event handlers intact.
+		book.HTML = SanitizeArticleHTML(article.Content)
 
 		// If title and excerpt doesn't have submitted value, use from article
 		if !req.KeepTitle || book.Title == "" {
