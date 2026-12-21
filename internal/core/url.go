@@ -44,7 +44,8 @@ func RemoveUTMParams(url string) (string, error) {
 		return url, fmt.Errorf("URL is not valid")
 	}
 
-	// Remove UTM queries
+	// URL.Query drops the entire parameter if it contains an unescaped semicolon.
+	tmp.RawQuery = strings.ReplaceAll(tmp.RawQuery, ";", "%3B")
 	queries := tmp.Query()
 	for key := range queries {
 		if strings.HasPrefix(key, "utm_") {
