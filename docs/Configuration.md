@@ -43,11 +43,11 @@ Most configuration can be set directly using environment variables or flags. The
 | `SHIORI_HTTP_DISABLE_KEEP_ALIVE`           | true           | No       | Disable HTTP keep-alive connections                   |
 | `SHIORI_HTTP_DISABLE_PARSE_MULTIPART_FORM` | true           | No       | Disable pre-parsing of multipart form                 |
 | `SHIORI_SSO_PROXY_AUTH_ENABLED`            | false          | No       | Enable SSO Auth Proxy Header                          |
-| `SHIORI_SSO_PROXY_AUTH_HEADER_NAME`        | Remote-User    | No       | List of CIDRs of trusted proxies                      |
+| `SHIORI_SSO_PROXY_AUTH_HEADER_NAME`        | Remote-User    | No       | Name of the header carrying the authenticated user                      |
 | `SHIORI_SSO_PROXY_AUTH_TRUSTED`            | 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, fc00::/7    | No       | List of CIDRs of trusted proxies                     |
-| `SHIORI_CORS_ENABLED`                      | true           | No       | Enable Cross-Origin Resource Sharing (CORS) headers   |
-| `SHIORI_CORS_ORIGINS`                      | *               | No       | Comma-separated list of allowed origins for CORS      |
-| `SHIORI_CORS_ALLOW_CREDENTIALS`            | true           | No       | Allow credentials in CORS requests                     |
+| `SHIORI_HTTP_CORS_ENABLED`                      | true           | No       | Enable Cross-Origin Resource Sharing (CORS) headers   |
+| `SHIORI_HTTP_CORS_ORIGINS`                      | *               | No       | Comma-separated list of allowed origins for CORS      |
+| `SHIORI_HTTP_CORS_ALLOW_CREDENTIALS`            | true           | No       | Allow credentials in CORS requests                     |
 
 ### Storage Configuration
 
