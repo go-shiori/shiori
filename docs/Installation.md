@@ -176,6 +176,12 @@ If you don't manage your own server, the below providers will host Shiori for yo
   <img src="https://cloudbreak.app/external/subscribe-button.png" alt="Subscribe on CloudBreak" width="149" height="64">
 </a>
 
+### CoreHost
+
+[CoreHost](https://corehost.io/p/shiori?utm_source=github&utm_medium=readme) runs Shiori for you as a managed app, with automatic updates and nightly backups, in Australia, the US and Poland.
+
+<a href="https://corehost.io/p/shiori?utm_source=github&utm_medium=readme"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.corehost.io/public/v1/apps/shiori/badge/price?theme=dark"><img alt="Shiori on CoreHost: from US$1.50/mo" src="https://api.corehost.io/public/v1/apps/shiori/badge/price?theme=light"></picture></a>
+
 ### PikaPods
 
 [PikaPods](https://www.pikapods.com/) offers Shiori hosting from $1.20/month with $5 free welcome credit. EU and US regions available. Updates are applied weekly and user data backed up daily.
