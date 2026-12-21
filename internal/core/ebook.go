@@ -3,7 +3,6 @@ package core
 import (
 	"os"
 	fp "path/filepath"
-	"strconv"
 	"strings"
 
 	epub "github.com/go-shiori/go-epub"
@@ -23,13 +22,11 @@ func GenerateEbook(deps model.Dependencies, req ProcessRequest, dstPath string) 
 	}
 
 	// Get current state of bookmark cheak archive and thumb
-	strID := strconv.Itoa(book.ID)
-
 	bookmarkThumbnailPath := model.GetThumbnailPath(&book)
 	bookmarkArchivePath := model.GetArchivePath(&book)
 
 	if deps.Domains().Storage().FileExists(bookmarkThumbnailPath) {
-		book.ImageURL = fp.Join("/", "bookmark", strID, "thumb")
+		book.HasThumbnail = true
 	}
 
 	if deps.Domains().Storage().FileExists(bookmarkArchivePath) {
@@ -83,7 +80,7 @@ func GenerateEbook(deps model.Dependencies, req ProcessRequest, dstPath string) 
 	// If everything go well we move ebook to dstPath
 	err = deps.Domains().Storage().WriteFile(dstPath, tmpFile)
 	if err != nil {
-		return book, errors.Wrap(err, "failed move ebook to destination")
+		return book, errors.Wrap(err, "failed to move ebook to destination")
 	}
 
 	book.HasEbook = true
