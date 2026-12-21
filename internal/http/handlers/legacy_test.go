@@ -74,6 +74,37 @@ func TestLegacyHandler(t *testing.T) {
 		require.Equal(t, http.StatusOK, w.Code)
 	})
 
+	t.Run("HandleInsertBookmark duplicate URL", func(t *testing.T) {
+		account, err := deps.Domains().Accounts().CreateAccount(context.Background(), model.AccountDTO{
+			Username: "testuser3",
+			Password: "testpass3",
+			Owner:    model.Ptr(true),
+		})
+		require.NoError(t, err)
+
+		bookmarkURL := "https://example.com/already-saved"
+		_, err = deps.Database().SaveBookmarks(context.Background(), true, model.BookmarkDTO{
+			Bookmark: model.Bookmark{
+				URL:   bookmarkURL,
+				Title: "Already saved",
+			},
+		})
+		require.NoError(t, err)
+
+		c, w := testutil.NewTestWebContextWithMethod(
+			http.MethodPost,
+			"/api/bookmarks",
+			testutil.WithBody(fmt.Sprintf(`{"url": %q, "async": false}`, bookmarkURL)),
+		)
+		c.SetAccount(account)
+		SetFakeAuthorizationHeader(t, deps, c)
+
+		require.NotPanics(t, func() {
+			handler.HandleInsertBookmark(deps, c)
+		})
+		require.Equal(t, http.StatusConflict, w.Code)
+	})
+
 	t.Run("convertParams", func(t *testing.T) {
 		r, _ := http.NewRequest(http.MethodGet, "/api/bookmarks?page=1&tags=test,dev", http.NoBody)
 		params := handler.convertParams(r)

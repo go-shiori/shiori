@@ -3,6 +3,7 @@ package webserver
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"log"
 	"math"
@@ -13,6 +14,7 @@ import (
 	"strings"
 
 	"github.com/go-shiori/shiori/internal/core"
+	"github.com/go-shiori/shiori/internal/database"
 	"github.com/go-shiori/shiori/internal/model"
 	"github.com/julienschmidt/httprouter"
 )
@@ -225,6 +227,10 @@ func (h *Handler) ApiInsertBookmark(w http.ResponseWriter, r *http.Request, ps h
 
 	// Save bookmark to database
 	results, err := h.DB.SaveBookmarks(ctx, true, *book)
+	if errors.Is(err, database.ErrBookmarkURLAlreadyExists) {
+		http.Error(w, "bookmark with this URL already exists", http.StatusConflict)
+		return
+	}
 	if err != nil || len(results) == 0 {
 		panic(fmt.Errorf("failed to save bookmark: %v", err))
 	}
