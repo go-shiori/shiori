@@ -110,7 +110,7 @@ const handleCancel = () => {
           ]"
         >
           <!-- Error Message (left side) -->
-          <div v-if="formError" class="flex-1 mr-4">
+          <div v-if="formError" class="flex-1 me-4">
             <div
               class="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-md p-2"
             >

@@ -13,6 +13,7 @@ const languages = [
   { code: 'fr' as SupportedLocale, name: 'Français' },
   { code: 'de' as SupportedLocale, name: 'Deutsch' },
   { code: 'ja' as SupportedLocale, name: '日本語' },
+  { code: 'ar' as SupportedLocale, name: 'العربية' },
 ];
 
 const isOpen = ref(false);
@@ -51,7 +52,7 @@ onMounted(() => {
       aria-haspopup="true"
       :aria-expanded="isOpen"
     >
-      <span class="mr-1">
+      <span class="me-1">
         {{ languages.find(lang => lang.code === selectedLanguage)?.name }}
       </span>
       <ChevronDownIcon class="w-4 h-4" />
@@ -59,13 +60,13 @@ onMounted(() => {
 
     <div
       v-if="isOpen"
-      class="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-md shadow-lg z-10 py-1"
+      class="absolute end-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-md shadow-lg z-10 py-1"
     >
       <button
         v-for="language in languages"
         :key="language.code"
         @click="changeLanguage(language.code)"
-        class="block w-full text-left px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700"
+        class="block w-full text-start px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700"
         :class="{
           'bg-gray-100 dark:bg-gray-700': selectedLanguage === language.code,
         }"

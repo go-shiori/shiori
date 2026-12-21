@@ -297,7 +297,7 @@ onMounted(async () => {
         <button
           v-if="!disabled"
           @click="removeTag(tag.id!)"
-          class="ml-1 hover:text-red-600 dark:hover:text-red-400"
+          class="ms-1 hover:text-red-600 dark:hover:text-red-400"
           type="button"
         >
           <XIcon class="h-3 w-3" />
@@ -329,7 +329,7 @@ onMounted(async () => {
         class="w-full px-3 py-2 text-center text-gray-500 dark:text-gray-400"
       >
         <div
-          class="inline-block animate-spin rounded-full h-4 w-4 border-b-2 border-red-500 mr-2"
+          class="inline-block animate-spin rounded-full h-4 w-4 border-b-2 border-red-500 me-2"
         ></div>
         {{ t('tags.searching') }}
       </div>
@@ -348,7 +348,7 @@ onMounted(async () => {
             : createAndAddTag(suggestion.name)
         "
         :class="[
-          'w-full px-3 py-2 text-left focus:outline-none',
+          'w-full px-3 py-2 text-start focus:outline-none',
           index === selectedIndex
             ? 'bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-200'
             : 'text-gray-900 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700',

@@ -122,7 +122,11 @@ onMounted(() => {
             v-if="hasContent"
             class="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6"
           >
-            <div class="prose-content max-w-none" v-html="bookmark.html"></div>
+            <div
+              class="prose-content max-w-none"
+              dir="auto"
+              v-html="bookmark.html"
+            ></div>
           </div>
 
           <!-- No content message -->
@@ -275,8 +279,8 @@ onMounted(() => {
 }
 
 .prose-content blockquote {
-  border-left: 4px solid rgb(209 213 219);
-  /* border-l-4 border-gray-300 */
+  border-inline-start: 4px solid rgb(209 213 219);
+  /* border-s-4 border-gray-300 */
   background-color: rgb(249 250 251);
   /* bg-gray-50 */
   padding: 1rem;
@@ -287,7 +291,7 @@ onMounted(() => {
 }
 
 .dark .prose-content blockquote {
-  border-left-color: rgb(75 85 99);
+  border-inline-start-color: rgb(75 85 99);
   /* border-gray-600 */
   background-color: rgb(55 65 81);
   /* bg-gray-700 */
@@ -340,8 +344,8 @@ onMounted(() => {
 .prose-content ol {
   margin-bottom: 1rem;
   /* mb-4 */
-  padding-left: 1.5rem;
-  /* pl-6 */
+  padding-inline-start: 1.5rem;
+  /* ps-6 */
 }
 
 .prose-content li {

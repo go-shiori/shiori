@@ -6,7 +6,7 @@ const { toasts, removeToast } = useToast();
 </script>
 
 <template>
-  <div class="fixed top-4 right-4 z-50 max-w-sm w-full">
+  <div class="fixed top-4 end-4 z-50 max-w-sm w-full">
     <TransitionGroup name="toast" tag="div" class="space-y-2">
       <Toast
         v-for="toast in toasts"
@@ -32,6 +32,12 @@ const { toasts, removeToast } = useToast();
 .toast-leave-to {
   opacity: 0;
   transform: translateX(100%);
+}
+
+/* Toasts sit at the inline end, so in RTL they slide in from the left */
+[dir='rtl'] .toast-enter-from,
+[dir='rtl'] .toast-leave-to {
+  transform: translateX(-100%);
 }
 
 .toast-move {
