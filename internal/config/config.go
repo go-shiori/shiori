@@ -117,6 +117,11 @@ type Config struct {
 	Database    *DatabaseConfig
 	Storage     *StorageConfig
 	Http        *HttpConfig
+	// AllowPrivateNetworkAccess disables the SSRF guard on the bookmark
+	// downloader, allowing it to fetch URLs that resolve to private,
+	// loopback, link-local or other non-public addresses. It defaults to
+	// false; only enable it when Shiori is trusted to archive internal pages.
+	AllowPrivateNetworkAccess bool `env:"ALLOW_PRIVATE_NETWORK_ACCESS,default=False"`
 }
 
 // SetDefaults sets the default values for the configuration

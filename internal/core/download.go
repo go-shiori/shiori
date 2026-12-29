@@ -6,7 +6,10 @@ import (
 	"time"
 )
 
-var httpClient = &http.Client{Timeout: time.Minute}
+// httpClient is used to download bookmarks and their images. It is built with
+// an SSRF guard that refuses connections to non-public addresses unless
+// private network access has been explicitly enabled (see httpclient.go).
+var httpClient = newHTTPClient(time.Minute)
 
 // DownloadBookmark downloads bookmarked page from specified URL.
 // Return response body, make sure to close it later.

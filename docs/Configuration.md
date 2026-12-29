@@ -21,9 +21,10 @@ Most configuration can be set directly using environment variables or flags. The
 
 ### Global configuration
 
-| Environment variable | Default | Required | Description                            |
-| -------------------- | ------- | -------- | -------------------------------------- |
-| `SHIORI_DEVELOPMENT` | `False` | No       | Specifies if the server is in dev mode |
+| Environment variable                   | Default | Required | Description                                                                                                                                              |
+| -------------------------------------- | ------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SHIORI_DEVELOPMENT`                   | `False` | No       | Specifies if the server is in dev mode                                                                                                                   |
+| `SHIORI_ALLOW_PRIVATE_NETWORK_ACCESS`  | `False` | No       | Allow the bookmark downloader to fetch URLs that resolve to private, loopback or link-local addresses. Leave disabled unless you archive internal pages. |
 
 ### HTTP configuration variables
 

@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/go-shiori/shiori/internal/config"
+	"github.com/go-shiori/shiori/internal/core"
 	"github.com/go-shiori/shiori/internal/database"
 	"github.com/go-shiori/shiori/internal/dependencies"
 	"github.com/go-shiori/shiori/internal/domains"
@@ -83,6 +84,10 @@ func initShiori(ctx context.Context, cmd *cobra.Command) (*config.Config, *depen
 	if err := cfg.IsValid(); err != nil {
 		logger.WithError(err).Fatal("invalid configuration detected")
 	}
+
+	// Configure the SSRF guard on the bookmark downloader before any
+	// bookmark is fetched.
+	core.SetAllowPrivateNetworkAccess(cfg.AllowPrivateNetworkAccess)
 
 	err := os.MkdirAll(cfg.Storage.DataDir, model.DataDirPerm)
 	if err != nil {
