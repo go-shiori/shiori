@@ -13,6 +13,7 @@ const languages = [
   { code: 'fr' as SupportedLocale, name: 'Français' },
   { code: 'de' as SupportedLocale, name: 'Deutsch' },
   { code: 'ja' as SupportedLocale, name: '日本語' },
+  { code: 'zh-TW' as SupportedLocale, name: '繁體中文' },
 ];
 
 const isOpen = ref(false);
