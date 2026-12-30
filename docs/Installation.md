@@ -10,6 +10,7 @@ There are several installation methods available :
   - [Using Kubernetes manifests](#using-kubernetes-manifests)
 - [Managed Hosting](#managed-hosting)
   - [PikaPods](#pikapods)
+  - [Simafri](#simafri)
 
 <!-- /TOC -->
 
@@ -181,3 +182,7 @@ If you don't manage your own server, the below providers will host Shiori for yo
 [PikaPods](https://www.pikapods.com/) offers Shiori hosting from $1.20/month with $5 free welcome credit. EU and US regions available. Updates are applied weekly and user data backed up daily.
 
 [![Run on PikaPods](https://www.pikapods.com/static/run-button.svg)](https://www.pikapods.com/pods?run=shiori)
+
+### Simafri
+
+[Simafri](https://www.simafri.com/en/guides/self-host-shiori/) offers managed VPS: its team looks after the server, and this guide installs Shiori on it with Docker Compose, HTTPS, backups and updates.
