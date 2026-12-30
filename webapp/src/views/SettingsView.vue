@@ -18,6 +18,7 @@ const languages = [
   { code: 'fr' as SupportedLocale, name: 'Français' },
   { code: 'de' as SupportedLocale, name: 'Deutsch' },
   { code: 'ja' as SupportedLocale, name: '日本語' },
+  { code: 'zh-TW' as SupportedLocale, name: '繁體中文' },
 ];
 
 const selectedLanguage = ref(locale.value as SupportedLocale);
