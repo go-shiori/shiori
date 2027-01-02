@@ -166,7 +166,7 @@ const changeItemsPerPage = (event: Event) => {
         ]"
         :aria-label="t('pagination.previous')"
       >
-        <ChevronLeftIcon class="h-5 w-5" />
+        <ChevronLeftIcon class="h-5 w-5 rtl:rotate-180" />
       </button>
 
       <!-- Page numbers -->
@@ -205,7 +205,7 @@ const changeItemsPerPage = (event: Event) => {
         ]"
         :aria-label="t('pagination.next')"
       >
-        <ChevronRightIcon class="h-5 w-5" />
+        <ChevronRightIcon class="h-5 w-5 rtl:rotate-180" />
       </button>
     </nav>
   </div>

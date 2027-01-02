@@ -79,7 +79,7 @@ onUnmounted(() => {
         <!-- Dropdown menu -->
         <div
           v-if="isMenuOpen"
-          class="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-md shadow-lg py-1 z-10 border border-gray-200 dark:border-gray-700"
+          class="absolute end-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-md shadow-lg py-1 z-10 border border-gray-200 dark:border-gray-700"
         >
           <div class="px-4 py-2 text-sm text-gray-700 dark:text-gray-300">
             {{ authStore.user?.username || 'User' }}

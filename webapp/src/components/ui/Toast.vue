@@ -16,7 +16,7 @@ const emit = defineEmits<{
 
 const toastClasses = computed(() => {
   const baseClasses =
-    'flex items-start p-4 rounded-lg shadow-lg border-l-4 mb-3 transition-all duration-300 ease-in-out transform';
+    'flex items-start p-4 rounded-lg shadow-lg border-s-4 mb-3 transition-all duration-300 ease-in-out transform';
 
   const typeClasses = {
     success:
@@ -32,7 +32,7 @@ const toastClasses = computed(() => {
 });
 
 const iconClasses = computed(() => {
-  const baseClasses = 'flex-shrink-0 w-5 h-5 mr-3 mt-0.5';
+  const baseClasses = 'flex-shrink-0 w-5 h-5 me-3 mt-0.5';
 
   const typeClasses = {
     success: 'text-green-500',
@@ -77,7 +77,7 @@ const getIcon = () => {
     </div>
     <button
       @click="handleRemove"
-      class="flex-shrink-0 ml-3 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors"
+      class="flex-shrink-0 ms-3 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors"
       aria-label="Close notification"
     >
       <span class="sr-only">{{ t('common.close') }}</span>

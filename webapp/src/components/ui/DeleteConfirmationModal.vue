@@ -52,7 +52,7 @@ const { t } = useI18n();
         <div class="p-6">
           <p class="text-gray-700 dark:text-gray-300 mb-6">
             {{ message }}
-            <span v-if="itemName" class="font-medium">{{ itemName }}</span>
+            <bdi v-if="itemName" class="font-medium">{{ itemName }}</bdi>
             ?
           </p>
         </div>

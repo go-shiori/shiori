@@ -10,7 +10,7 @@
           variant="primary"
           @click="$emit('downloadEbook')"
         >
-          <DownloadIcon class="h-4 w-4 mr-2" />
+          <DownloadIcon class="h-4 w-4 me-2" />
           {{ t('bookmarks.download_ebook') }}
         </Button>
 
@@ -19,7 +19,7 @@
           variant="primary"
           @click="$emit('viewArchive')"
         >
-          <ArchiveIcon class="h-4 w-4 mr-2" />
+          <ArchiveIcon class="h-4 w-4 me-2" />
           {{ t('bookmarks.view_archive') }}
         </Button>
 
@@ -28,13 +28,16 @@
           variant="primary"
           @click="$emit('viewContent')"
         >
-          <FileTextIcon class="h-4 w-4 mr-2" />
+          <FileTextIcon class="h-4 w-4 me-2" />
           {{ t('bookmarks.view_content') }}
         </Button>
       </div>
     </div>
 
-    <h1 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+    <h1
+      dir="auto"
+      class="text-2xl font-bold text-gray-900 dark:text-white mb-2"
+    >
       {{ bookmark.title }}
       <Button
         v-if="bookmark.url"
@@ -46,7 +49,11 @@
       </Button>
     </h1>
 
-    <p v-if="bookmark.excerpt" class="text-gray-600 dark:text-gray-400 mb-4">
+    <p
+      v-if="bookmark.excerpt"
+      dir="auto"
+      class="text-gray-600 dark:text-gray-400 mb-4"
+    >
       {{ bookmark.excerpt }}
     </p>
 
@@ -61,7 +68,7 @@
       <span>{{ new Date(bookmark.createdAt || '').toLocaleDateString() }}</span>
       <span v-if="showArchiveIndicator">•</span>
       <span v-if="showArchiveIndicator" class="flex items-center">
-        <ArchiveIcon class="h-4 w-4 mr-1" />
+        <ArchiveIcon class="h-4 w-4 me-1" />
         {{ t('bookmarks.archived_version') }}
       </span>
     </div>
