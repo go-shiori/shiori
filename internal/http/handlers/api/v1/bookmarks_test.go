@@ -6,11 +6,11 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/http/httptest"
 	"strconv"
 	"strings"
 	"sync"
 	"testing"
-	"time"
 
 	"github.com/go-shiori/shiori/internal/model"
 	"github.com/go-shiori/shiori/internal/testutil"
@@ -159,23 +159,51 @@ func TestHandleUpdateCache(t *testing.T) {
 		require.Equal(t, http.StatusNotFound, w.Code)
 	})
 
-	t.Run("successful update", func(t *testing.T) {
-		t.Skip("skipping due to concurrent execution and no easy way to test it")
+	sampleArticleHTML := func(title, lead string) []byte {
+		return []byte(fmt.Sprintf(`<!DOCTYPE html>
+<html lang="en">
+<head><title>%s</title></head>
+<body>
+<article>
+<h1>%s</h1>
+<p>%s This is a full-length readable article paragraph imported from an external source without pre-cached content. It contains enough meaningful prose for readability extraction to detect and parse the article cleanly.</p>
+<p>Second paragraph confirming that updating the bookmark cache persists both plain text content and readable HTML into the database so subsequent reads return the article instead of an empty page.</p>
+</article>
+</body>
+</html>`, title, title, lead))
+	}
+
+	t.Run("persists readable content and preserves tags", func(t *testing.T) {
+		articleServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			w.Header().Set("Content-Type", "text/html; charset=utf-8")
+			_, _ = w.Write(sampleArticleHTML("Fetched Article Title", "Lead sentence for persistence check."))
+		}))
+		defer articleServer.Close()
 
 		_, deps := testutil.GetTestConfigurationAndDependencies(t, ctx, logger)
 
-		// Create test bookmark
-		bookmark := testutil.GetValidBookmark()
-		savedBookmark, err := deps.Database().SaveBookmarks(ctx, true, *bookmark)
+		// Save a bookmark with no content (matching `shiori pocket` / `shiori import` behavior) and a tag
+		bookmark := model.BookmarkDTO{
+			Bookmark: model.Bookmark{
+				URL:   articleServer.URL + "/article",
+				Title: "Imported Title",
+			},
+			Tags: []model.TagDTO{
+				{Tag: model.Tag{Name: "pocket"}},
+			},
+		}
+		savedBookmarks, err := deps.Database().SaveBookmarks(ctx, true, bookmark)
 		require.NoError(t, err)
-		require.Len(t, savedBookmark, 1)
+		require.Len(t, savedBookmarks, 1)
+		require.False(t, savedBookmarks[0].HasContent)
+		require.Empty(t, savedBookmarks[0].Content)
 
-		body := `{
-			"IDs": [` + strconv.Itoa(savedBookmark[0].ID) + `],
-			"KeepMetadata": true,
+		body := fmt.Sprintf(`{
+			"IDs": [%d],
+			"KeepMetadata": false,
 			"CreateArchive": true,
-			"CreateEbook": true
-		}`
+			"CreateEbook": false
+		}`, savedBookmarks[0].ID)
 
 		w := testutil.PerformRequest(
 			deps,
@@ -187,18 +215,176 @@ func TestHandleUpdateCache(t *testing.T) {
 		)
 		require.Equal(t, http.StatusOK, w.Code)
 
-		response := testutil.NewTestResponseFromRecorder(w)
-		response.AssertOk(t)
+		var respBookmarks []model.BookmarkDTO
+		require.NoError(t, json.NewDecoder(w.Body).Decode(&respBookmarks))
+		require.Len(t, respBookmarks, 1)
+		require.True(t, respBookmarks[0].HasContent)
+		require.True(t, respBookmarks[0].HasArchive)
+		require.Equal(t, "Fetched Article Title", respBookmarks[0].Title)
+		require.Len(t, respBookmarks[0].Tags, 1)
+		require.Equal(t, "pocket", respBookmarks[0].Tags[0].Name)
 
-		// TODO: remove this sleep after refactoring into a job system
-		time.Sleep(1 * time.Second)
-
-		// Verify bookmark was updated
-		updatedBookmark, exists, err := deps.Database().GetBookmark(ctx, savedBookmark[0].ID, "")
+		// Verify the updated readable content, metadata, and tags are persisted in the database
+		persisted, exists, err := deps.Database().GetBookmark(ctx, savedBookmarks[0].ID, "")
 		require.NoError(t, err)
 		require.True(t, exists)
-		require.True(t, updatedBookmark.HasEbook)
-		require.True(t, updatedBookmark.HasArchive)
+		require.True(t, persisted.HasContent)
+		require.Contains(t, persisted.Content, "Lead sentence for persistence check.")
+		require.Contains(t, persisted.HTML, "Lead sentence for persistence check.")
+		require.Equal(t, "Fetched Article Title", persisted.Title)
+		require.Len(t, persisted.Tags, 1)
+		require.Equal(t, "pocket", persisted.Tags[0].Name)
+
+		// Verify GET /api/v1/bookmarks/{id}/readable returns the persisted content
+		readableW := testutil.PerformRequest(
+			deps,
+			HandleBookmarkReadable,
+			http.MethodGet,
+			fmt.Sprintf("/api/v1/bookmarks/%d/readable", savedBookmarks[0].ID),
+			testutil.WithFakeUser(),
+			testutil.WithRequestPathValue("id", strconv.Itoa(savedBookmarks[0].ID)),
+		)
+		require.Equal(t, http.StatusOK, readableW.Code)
+		var readable readableResponseMessage
+		require.NoError(t, json.NewDecoder(readableW.Body).Decode(&readable))
+		require.Contains(t, readable.Content, "Lead sentence for persistence check.")
+		require.Contains(t, readable.HTML, "Lead sentence for persistence check.")
+	})
+
+	t.Run("keep metadata preserves title while persisting readable content", func(t *testing.T) {
+		articleServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			w.Header().Set("Content-Type", "text/html; charset=utf-8")
+			_, _ = w.Write(sampleArticleHTML("Remote Page Title", "Readable body text with preserved metadata."))
+		}))
+		defer articleServer.Close()
+
+		_, deps := testutil.GetTestConfigurationAndDependencies(t, ctx, logger)
+
+		savedBookmarks, err := deps.Database().SaveBookmarks(ctx, true, model.BookmarkDTO{
+			Bookmark: model.Bookmark{
+				URL:     articleServer.URL + "/keep-meta",
+				Title:   "Custom Title",
+				Excerpt: "Custom Excerpt",
+			},
+		})
+		require.NoError(t, err)
+		require.Len(t, savedBookmarks, 1)
+
+		body := fmt.Sprintf(`{
+			"IDs": [%d],
+			"KeepMetadata": true,
+			"CreateArchive": false,
+			"CreateEbook": false
+		}`, savedBookmarks[0].ID)
+
+		w := testutil.PerformRequest(
+			deps,
+			HandleUpdateCache,
+			http.MethodPut,
+			"/api/v1/bookmarks/cache",
+			testutil.WithFakeAdmin(),
+			testutil.WithBody(body),
+		)
+		require.Equal(t, http.StatusOK, w.Code)
+
+		persisted, exists, err := deps.Database().GetBookmark(ctx, savedBookmarks[0].ID, "")
+		require.NoError(t, err)
+		require.True(t, exists)
+		require.True(t, persisted.HasContent)
+		require.Contains(t, persisted.Content, "Readable body text with preserved metadata.")
+		require.Equal(t, "Custom Title", persisted.Title)
+		require.Equal(t, "Custom Excerpt", persisted.Excerpt)
+	})
+
+	t.Run("partial failure persists successful bookmarks without failing batch", func(t *testing.T) {
+		articleServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			w.Header().Set("Content-Type", "text/html; charset=utf-8")
+			_, _ = w.Write(sampleArticleHTML("Working Article", "This article succeeds in a partial batch."))
+		}))
+		defer articleServer.Close()
+
+		_, deps := testutil.GetTestConfigurationAndDependencies(t, ctx, logger)
+
+		savedBookmarks, err := deps.Database().SaveBookmarks(ctx, true,
+			model.BookmarkDTO{
+				Bookmark: model.Bookmark{
+					URL:   "invalid://unreachable.local/fail",
+					Title: "Unreachable Bookmark",
+				},
+			},
+			model.BookmarkDTO{
+				Bookmark: model.Bookmark{
+					URL:   articleServer.URL + "/ok",
+					Title: "Valid Bookmark",
+				},
+			},
+		)
+		require.NoError(t, err)
+		require.Len(t, savedBookmarks, 2)
+
+		body := fmt.Sprintf(`{
+			"IDs": [%d, %d],
+			"KeepMetadata": true,
+			"CreateArchive": false,
+			"CreateEbook": false
+		}`, savedBookmarks[0].ID, savedBookmarks[1].ID)
+
+		w := testutil.PerformRequest(
+			deps,
+			HandleUpdateCache,
+			http.MethodPut,
+			"/api/v1/bookmarks/cache",
+			testutil.WithFakeAdmin(),
+			testutil.WithBody(body),
+		)
+		require.Equal(t, http.StatusOK, w.Code)
+
+		failedPersisted, exists, err := deps.Database().GetBookmark(ctx, savedBookmarks[0].ID, "")
+		require.NoError(t, err)
+		require.True(t, exists)
+		require.False(t, failedPersisted.HasContent)
+		require.Equal(t, "Unreachable Bookmark", failedPersisted.Title)
+
+		okPersisted, exists, err := deps.Database().GetBookmark(ctx, savedBookmarks[1].ID, "")
+		require.NoError(t, err)
+		require.True(t, exists)
+		require.True(t, okPersisted.HasContent)
+		require.Contains(t, okPersisted.Content, "This article succeeds in a partial batch.")
+	})
+
+	t.Run("returns 500 if saving updated bookmark fails", func(t *testing.T) {
+		_, deps := testutil.GetTestConfigurationAndDependencies(t, ctx, logger)
+
+		var savedID int
+		articleServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			// Delete the bookmark while downloading so UpdateBookmark fails on persistence
+			require.NoError(t, deps.Database().DeleteBookmarks(ctx, savedID))
+			w.Header().Set("Content-Type", "text/html; charset=utf-8")
+			_, _ = w.Write(sampleArticleHTML("Deleted Mid-Flight", "Content fetched right before save fails."))
+		}))
+		defer articleServer.Close()
+
+		savedBookmarks, err := deps.Database().SaveBookmarks(ctx, true, model.BookmarkDTO{
+			Bookmark: model.Bookmark{
+				URL:   articleServer.URL + "/deleted",
+				Title: "Soon Deleted",
+			},
+		})
+		require.NoError(t, err)
+		require.Len(t, savedBookmarks, 1)
+		savedID = savedBookmarks[0].ID
+
+		body := fmt.Sprintf(`{"IDs": [%d], "KeepMetadata": true}`, savedID)
+
+		w := testutil.PerformRequest(
+			deps,
+			HandleUpdateCache,
+			http.MethodPut,
+			"/api/v1/bookmarks/cache",
+			testutil.WithFakeAdmin(),
+			testutil.WithBody(body),
+		)
+		require.Equal(t, http.StatusInternalServerError, w.Code)
 	})
 }
 
