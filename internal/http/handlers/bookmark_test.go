@@ -97,7 +97,10 @@ func TestBookmarkContentHandler(t *testing.T) {
 		testutil.SetRequestPathValue(c, "id", strconv.Itoa(bookmark.ID))
 		HandleBookmarkContent(deps, c)
 		require.Equal(t, http.StatusOK, w.Code)
-		require.Contains(t, w.Body.String(), bookmark.HTML)
+		// Rendered through the sanitizer: safe markup survives, document
+		// boilerplate (html/body) does not.
+		require.Contains(t, w.Body.String(), "<h1>Bookmark HTML content</h1>")
+		require.NotContains(t, w.Body.String(), "<html><body><h1>Bookmark HTML content</h1></body></html>")
 	})
 }
 

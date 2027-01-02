@@ -7,6 +7,7 @@ import (
 	"strconv"
 
 	"github.com/go-shiori/shiori/internal/http/response"
+	"github.com/go-shiori/shiori/internal/core"
 	"github.com/go-shiori/shiori/internal/model"
 	"github.com/gofrs/uuid/v5"
 )
@@ -54,7 +55,9 @@ func HandleBookmarkContent(deps model.Dependencies, c model.WebContext) {
 		"RootPath": deps.Config().Http.RootPath,
 		"Version":  model.BuildVersion,
 		"Book":     bookmark,
-		"HTML":     template.HTML(bookmark.HTML),
+		// Sanitize at render time as well as storage time, so bookmarks
+		// stored before the storage-boundary fix are also neutralized.
+		"HTML": template.HTML(core.SanitizeArticleHTML(bookmark.HTML)),
 	}
 
 	if err := response.SendTemplate(c, "content.html", data); err != nil {
