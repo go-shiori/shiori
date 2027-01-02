@@ -10,6 +10,8 @@ There are several installation methods available :
   - [Using Kubernetes manifests](#using-kubernetes-manifests)
 - [Managed Hosting](#managed-hosting)
   - [PikaPods](#pikapods)
+- [Provisioned services](#provisioned-services)
+  - [NoctHost](#nocthost)
 
 <!-- /TOC -->
 
@@ -173,3 +175,9 @@ If you don't manage your own server, the below providers will host Shiori for yo
 [PikaPods](https://www.pikapods.com/) offers Shiori hosting from $1.20/month with $5 free welcome credit. EU and US regions available. Updates are applied weekly and user data backed up daily.
 
 [![Run on PikaPods](https://www.pikapods.com/static/run-button.svg)](https://www.pikapods.com/pods?run=shiori)
+
+## Provisioned services
+
+### NoctHost
+
+[NoctHost](https://nocthost.com/apps/shiori) provisions a VPS with Shiori installed in Docker. The user manages access and application updates after deployment.
