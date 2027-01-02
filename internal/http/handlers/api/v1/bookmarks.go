@@ -308,6 +308,7 @@ func HandleUpdateCache(deps model.Dependencies, c model.WebContext) {
 	mx := sync.RWMutex{}
 	wg := sync.WaitGroup{}
 	semaphore := make(chan struct{}, 10)
+	updated := make([]bool, len(bookmarks))
 
 	for i, book := range bookmarks {
 		wg.Add(1)
@@ -329,11 +330,27 @@ func HandleUpdateCache(deps model.Dependencies, c model.WebContext) {
 
 			mx.Lock()
 			bookmarks[i] = *updatedBook
+			updated[i] = true
 			mx.Unlock()
 		}(i, book)
 	}
 
 	wg.Wait()
+
+	for i := range bookmarks {
+		if !updated[i] {
+			continue
+		}
+
+		savedBook, err := deps.Domains().Bookmarks().UpdateBookmark(c.Request().Context(), bookmarks[i].Bookmark)
+		if err != nil {
+			deps.Logger().WithError(err).WithField("bookmark_id", bookmarks[i].ID).Error("failed to save updated bookmark")
+			response.SendError(c, http.StatusInternalServerError, "Failed to save bookmark")
+			return
+		}
+		savedBook.Tags = bookmarks[i].Tags
+		bookmarks[i] = *savedBook
+	}
 
 	response.SendJSON(c, http.StatusOK, bookmarks)
 }
